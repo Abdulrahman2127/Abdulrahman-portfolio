@@ -1,24 +1,12 @@
 ﻿import {
   ArrowDown,
   ArrowUpRight,
-  GitFork,
-  BriefcaseBusiness,
-  Mail,
-  MessageCircle,
   Terminal,
 } from "lucide-react";
 import Skills from "./Skills";
 import SectionHeading from "./SectionHeading";
 import ProjectCard from "./ProjectCard";
 import { projects } from "../data/projects";
-import { contacts } from "../data/contact";
-
-const contactIcons = {
-  email: Mail,
-  github: GitFork,
-  linkedin: BriefcaseBusiness,
-  whatsapp: MessageCircle,
-};
 
 function DeveloperVisual() {
   return (
@@ -113,9 +101,6 @@ export default function PortfolioSection({ language, t }) {
               {t.viewProjects}
               <ArrowUpRight size={18} />
             </a>
-            <a className="button button-secondary" href="#contact">
-              {t.contactMe}
-            </a>
           </div>
           <p className="hero-note">{t.heroNote}</p>
         </div>
@@ -184,63 +169,6 @@ export default function PortfolioSection({ language, t }) {
         </div>
       </section>
       <Skills t={t} />
-      <section id="contact" className="container contact-section">
-        <div className="contact-panel">
-          <div>
-            <p className="eyebrow">{t.contactLabel}</p>
-            <h2>
-              {t.contactTitle}
-              <span className="heading-period">.</span>
-            </h2>
-            <p className="contact-text">{t.contactText}</p>
-            <p className="availability">
-              <i className="status-dot" />
-              {t.available}
-            </p>
-          </div>
-          <div className="contact-list">
-            {contacts.map((contact) => {
-              const Icon = contactIcons[contact.id];
-              const contents = (
-                <>
-                  <Icon size={19} />
-                  <span>
-                    {t[contact.id]}
-                    <small>{contact.detail || t.unavailable}</small>
-                  </span>
-                  {contact.url ? (
-                    <ArrowUpRight size={17} />
-                  ) : (
-                    <span className="contact-dash">—</span>
-                  )}
-                </>
-              );
-              return contact.url ? (
-                <a
-                  key={contact.id}
-                  href={contact.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-row"
-                >
-                  {contents}
-                </a>
-              ) : (
-                <div
-                  key={contact.id}
-                  className="contact-row"
-                  aria-disabled="true"
-                >
-                  {contents}
-                </div>
-              );
-            })}
-            {contacts.every((contact) => !contact.url) && (
-              <p className="contact-pending">{t.contactPending}</p>
-            )}
-          </div>
-        </div>
-      </section>
     </>
   );
 }

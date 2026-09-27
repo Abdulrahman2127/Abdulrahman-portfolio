@@ -61,7 +61,7 @@ export default function App() {
               }
             }}
           >
-            {["home", "about", "projects", "skills", "contact"].map((id) => (
+            {["home", "about", "projects", "skills"].map((id) => (
               <Link
                 key={id}
                 to={`/#${id}`}
