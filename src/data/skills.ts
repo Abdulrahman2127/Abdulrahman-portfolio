@@ -1,4 +1,6 @@
-﻿export const skills = [
+import type { SkillGroup } from "../types";
+
+export const skills: SkillGroup[] = [
   {
     id: "frontend",
     technologies: [

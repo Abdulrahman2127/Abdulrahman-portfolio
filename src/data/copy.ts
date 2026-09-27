@@ -1,4 +1,6 @@
-﻿export const copy = {
+import type { Language, PortfolioCopy } from "../types";
+
+export const copy: Record<Language, PortfolioCopy> = {
   en: {
     name: "Abdulrahman",
     role: "Full-Stack Developer",

@@ -1,4 +1,10 @@
-﻿export default function SectionHeading({ label, title, description }) {
+interface SectionHeadingProps {
+  label: string;
+  title: string;
+  description?: string;
+}
+
+export default function SectionHeading({ label, title, description }: SectionHeadingProps) {
   return (
     <div className="section-heading">
       <p className="eyebrow">{label}</p>

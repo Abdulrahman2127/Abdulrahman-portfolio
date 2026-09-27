@@ -11,7 +11,7 @@ The website provides an easy way to explore my work, technologies, and deployed 
 ## 🛠️ Technologies
 
 - React
-- JavaScript
+- TypeScript
 - HTML5
 - CSS3
 - Material UI
@@ -73,6 +73,8 @@ To create a production build:
 ```bash
 npm run build
 ```
+
+The build runs strict TypeScript checks before bundling. Run `npm run typecheck` for type checking only and `npm run lint` for ESLint.
 
 The production files will be generated inside the `dist` folder.
 

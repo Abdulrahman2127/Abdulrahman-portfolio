@@ -1,11 +1,13 @@
-﻿// Supplied screenshots are bundled by Vite for production.
+import type { Project } from "../types";
+
+// Supplied screenshots are bundled by Vite for production.
 import apifarmImage from "../assets/projects/apifarm.png";
 import ticketflowImage from "../assets/projects/ticketflow.png";
 import riwaqImage from "../assets/projects/riwaq-coffee.png";
 import textImproverImage from "../assets/projects/ai-text-improver.png";
 import emptrackImage from "../assets/projects/emptrack.png";
 
-export const projects = [
+export const projects: Project[] = [
   {
     id: "apifarm",
     title: { en: "ApiFarm", ar: "ApiFarm" },

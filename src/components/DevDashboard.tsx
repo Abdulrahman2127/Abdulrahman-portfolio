@@ -1,4 +1,17 @@
-const apps = [
+import type { CSSProperties, MouseEvent } from "react";
+import type { Language } from "../types";
+
+interface DashboardProps {
+  language?: Language;
+}
+
+interface DashboardApp {
+  name: string;
+  url: string;
+  icon: string;
+}
+
+const apps: DashboardApp[] = [
   { name: "Claude", url: "https://claude.ai", icon: "🤖" },
   { name: "ChatGPT", url: "https://chat.openai.com", icon: "💬" },
   { name: "Gemini", url: "https://gemini.google.com", icon: "✨" },
@@ -65,9 +78,9 @@ const styles = {
     fontSize: "14px",
     fontWeight: 500,
   },
-};
+} satisfies Record<string, CSSProperties>;
 
-export default function Dashboard({ language = "en" }) {
+export default function Dashboard({ language = "en" }: DashboardProps) {
   return (
     <div style={styles.page}>
       <div style={styles.container}>
@@ -88,12 +101,12 @@ export default function Dashboard({ language = "en" }) {
               target="_blank"
               rel="noreferrer"
               style={styles.card}
-              onMouseEnter={(e) => {
+              onMouseEnter={(e: MouseEvent<HTMLAnchorElement>) => {
                 e.currentTarget.style.background = "rgba(255,255,255,0.07)";
                 e.currentTarget.style.borderColor = "rgba(255,255,255,0.25)";
                 e.currentTarget.style.transform = "translateY(-3px)";
               }}
-              onMouseLeave={(e) => {
+              onMouseLeave={(e: MouseEvent<HTMLAnchorElement>) => {
                 e.currentTarget.style.background = "rgba(255,255,255,0.03)";
                 e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)";
                 e.currentTarget.style.transform = "translateY(0)";

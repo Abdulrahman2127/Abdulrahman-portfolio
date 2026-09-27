@@ -1,13 +1,15 @@
-﻿import { Braces, Database, Layers, Terminal } from "lucide-react";
+import type { TranslationProps, SkillGroupId } from "../types";
+import type { LucideIcon } from "lucide-react";
+import { Braces, Database, Layers, Terminal } from "lucide-react";
 import { skills } from "../data/skills";
 import SectionHeading from "./SectionHeading";
-const icons = {
+const icons: Record<SkillGroupId, LucideIcon> = {
   frontend: Layers,
   backend: Braces,
   database: Database,
   tools: Terminal,
 };
-export default function Skills({ t }) {
+export default function Skills({ t }: TranslationProps) {
   return (
     <section id="skills" className="section container">
       <SectionHeading

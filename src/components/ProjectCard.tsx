@@ -1,6 +1,20 @@
-﻿import { ArrowUpRight, GitFork, Image } from "lucide-react";
+import type { ReactNode } from "react";
+import type { Project, PortfolioProps } from "../types";
 
-function ProjectLink({ url, children, label }) {
+interface ProjectLinkProps {
+  url: string;
+  children: ReactNode;
+  label: string;
+}
+
+interface ProjectCardProps extends PortfolioProps {
+  project: Project;
+  index: number;
+}
+
+import { ArrowUpRight, GitFork, Image } from "lucide-react";
+
+function ProjectLink({ url, children, label }: ProjectLinkProps) {
   if (!url) return null;
   return (
     <a
@@ -15,7 +29,7 @@ function ProjectLink({ url, children, label }) {
   );
 }
 
-export default function ProjectCard({ project, language, t, index }) {
+export default function ProjectCard({ project, language, t, index }: ProjectCardProps) {
   const title = project.title[language];
   return (
     <article

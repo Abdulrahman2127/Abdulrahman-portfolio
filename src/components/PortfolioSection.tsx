@@ -1,4 +1,5 @@
-﻿import {
+import type { PortfolioProps } from "../types";
+import {
   ArrowDown,
   ArrowUpRight,
   Terminal,
@@ -81,7 +82,7 @@ function DeveloperVisual() {
   );
 }
 
-export default function PortfolioSection({ language, t }) {
+export default function PortfolioSection({ language, t }: PortfolioProps) {
   return (
     <>
       <section id="home" className="hero container">

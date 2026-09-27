@@ -1,4 +1,7 @@
-﻿import { useEffect, useState } from "react";
+import type { KeyboardEvent } from "react";
+import type { Language, SectionId } from "./types";
+
+import { useEffect, useState } from "react";
 import { Routes, Route, Link, useLocation } from "react-router-dom";
 import { Code2, Globe2, Menu, X } from "lucide-react";
 import PortfolioSection from "./components/PortfolioSection";
@@ -6,22 +9,25 @@ import Dashboard from "./components/DevDashboard";
 import { copy } from "./data/copy";
 import "./App.css";
 
+const sections: SectionId[] = ["home", "about", "projects", "skills"];
+
 export default function App() {
-  const [language, setLanguage] = useState(() => {
+  const [language, setLanguage] = useState<Language>(() => {
     try {
       return localStorage.getItem("portfolio-language") === "ar" ? "ar" : "en";
     } catch {
       return "en";
     }
   });
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const location = useLocation();
   const t = copy[language];
   useEffect(() => {
     document.documentElement.lang = language;
     document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
     document.title = `${t.name} — ${t.role}`;
-    document.querySelector('meta[name="description"]').content = t.intro;
+    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    if (description) description.content = t.intro;
     try {
       localStorage.setItem("portfolio-language", language);
     } catch {
@@ -54,14 +60,14 @@ export default function App() {
             id="navigation"
             aria-label={t.navigation}
             className={menuOpen ? "navigation is-open" : "navigation"}
-            onKeyDown={(event) => {
+            onKeyDown={(event: KeyboardEvent<HTMLElement>) => {
               if (event.key === "Escape") {
                 setMenuOpen(false);
-                document.getElementById("menu-toggle").focus();
+                document.getElementById("menu-toggle")?.focus();
               }
             }}
           >
-            {["home", "about", "projects", "skills"].map((id) => (
+            {sections.map((id) => (
               <Link
                 key={id}
                 to={`/#${id}`}
