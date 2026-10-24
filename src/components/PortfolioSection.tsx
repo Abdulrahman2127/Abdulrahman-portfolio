@@ -5,6 +5,7 @@ import {
   Terminal,
 } from "lucide-react";
 import Skills from "./Skills";
+import Contact from "./Contact";
 import SectionHeading from "./SectionHeading";
 import ProjectCard from "./ProjectCard";
 import { projects } from "../data/projects";
@@ -170,6 +171,7 @@ export default function PortfolioSection({ language, t }: PortfolioProps) {
         </div>
       </section>
       <Skills t={t} />
+      <Contact language={language} />
     </>
   );
 }
