@@ -63,7 +63,7 @@ export const projects: Project[] = [
     },
     image: textImproverImage,
     technologies: ["React", "TypeScript", "Node.js", "Express", "AI API"],
-    liveUrl: "https://ai-text-improver-9vh8.onrender.com",
+    liveUrl: "",
     githubUrl: "https://github.com/Abdulrahman2127/ai-text-improver-",
   },
   {
